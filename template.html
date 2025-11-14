@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>Photo Layout</title>
+<link rel="stylesheet" href="style.css" />
+
+<style>
+/* ページサイズを Python から差し込む */
+@page {
+    size: {PAGE_WIDTH}mm {PAGE_HEIGHT}mm;
+    margin: 0;
+}
+:root {
+    --page-w: {PAGE_WIDTH}mm;
+    --page-h: {PAGE_HEIGHT}mm;
+    --margin: {MARGIN}mm;
+    --photo-w: {PHOTO_W}mm;
+    --photo-h: {PHOTO_H}mm;
+    --text-h: {TEXT_H}mm;
+    --font-size: {FONT_SIZE}mm;
+}
+</style>
+
+</head>
+<body>
+<div class="sheet">
+  <div class="content">
+
+    <div class="photo-frame">
+      <img src="{DATA_URI}" alt="photo" />
+    </div>
+
+    <!-- ★ text-frame を写真幅ぴったりにする -->
+    <div class="text-frame" style="width: {PHOTO_W}mm; margin: 0 auto;">
+
+      <!-- ★ exif-box 内の行を中央寄せにし、行の改行を消す -->
+      <div class="exif-box" style="text-align:center;">
+
+        <!-- ★ EXIF_ROWS は <div> を複数入れる必要なし →そのまま流し込む -->
+        {CAPTION}
+        {EXIF_ROWS1}
+        {EXIF_ROWS2}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

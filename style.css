@@ -1,0 +1,134 @@
+/* ================================
+   ▼ 使いたいフォントをアンコメント
+   ================================ */
+
+/* --- IBM Plex Sans JP（シャープでスタイリッシュ） --- */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500;600&display=swap');
+body { font-family: "IBM Plex Sans JP", sans-serif; }
+
+/* --- Noto Sans JP（癖がなく最も安定） --- */
+/* @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap'); */
+/* body { font-family: "Noto Sans JP", sans-serif; } */
+
+/* --- Noto Serif JP（上品でクラシック） --- */
+/* @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&display=swap'); */
+/* body { font-family: "Noto Serif JP", serif; } */
+
+/* --- M PLUS 1p（読みやすくて軽くオシャレ） --- */
+/* @import url('https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@300;400;500;700&display=swap'); */
+/* body { font-family: "M PLUS 1p", sans-serif; } */
+
+/* --- M PLUS Rounded 1c（角丸で柔らかい） --- */
+/* @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap'); */
+/* body { font-family: "M PLUS Rounded 1c", sans-serif; } */
+
+/* --- EXIF だけ別フォントにしたい時 --- */
+/*
+.exif-box {
+    font-family: "IBM Plex Sans JP", sans-serif;
+}
+*/
+
+/* ================================
+   ▼ ここから下は既存CSS本体
+   ================================ */
+
+   body {
+    margin: 0;
+    padding: 0;
+    width: var(--page-w);
+    height: var(--page-h);
+}
+
+.sheet {
+    box-sizing: border-box;
+    width: var(--page-w);
+    height: var(--page-h);
+    position: relative;
+    background: white;
+    border: 2px dashed #888;   /* 線の種類や色は自由 */
+}
+@media print {
+    .sheet {
+        border: none;
+    }
+}
+
+/* .content {
+    position: absolute;
+    left: var(--margin);
+    top: var(--margin);
+    width: calc(var(--page-w) - 2 * var(--margin));
+    height: calc(var(--page-h) - 2 * var(--margin));
+    flex-direction: column;
+    justify-content: center;  
+    align-items: center;      
+} */
+.sheet {
+    box-sizing: border-box;
+    width: var(--page-w);
+    height: var(--page-h);
+    position: relative;
+    background: white;
+    border: 2px dashed #888;
+
+    display: flex;
+    justify-content: center;  /* 横方向中央 */
+    align-items: center;      /* 縦方向中央 */
+}
+
+/* -----------------------------
+   写真と同じ幅の text-frame にする
+   ----------------------------- */
+.photo-frame {
+    width: var(--photo-w);
+    height: var(--photo-h);
+    /* margin-left: calc((100% - var(--photo-w)) / 2); */
+    background: #f0f0f0;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ここを修正：写真幅ぴったり & 上下の余白を最小化 */
+.text-frame {
+    width: var(--photo-w);    /* 写真の幅に合わせる */
+    height: auto;             /* 高さは内容の分だけにする */
+    margin: 0 auto;           /* 中央寄せ */
+    padding: 1.5mm 0mm 0mm 0mm;             /* 余白をなくす */
+    text-align: center;       /* 中央寄せ */
+}
+
+/* EXIF の行容器 */
+.exif-box {
+    /* font-weight: bold; */
+    font-size: var(--font-size);
+    line-height: 1.1;         /* 行間を詰める */
+    text-align: center;
+    color: #cacaca;   /* ← 好きな色に変更 */
+}
+
+/* ファイル名が勝手に折り返さないように */
+.filename {
+    font-weight: bold;
+    margin-bottom: 1mm;
+    display: inline;
+    white-space: nowrap;      /* 改行しない */
+}
+
+/* ★ もう flex で複雑に並べる必要なし：縦並び */
+.exif-row {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+/* 個別 EXIF 行を中央寄せで詰める */
+.exif-item {
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+}
